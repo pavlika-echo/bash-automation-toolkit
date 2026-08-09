@@ -1,5 +1,8 @@
 #!/bin/bash
 
+
+# v0.01
+
 check_argument() {
 if [ "$#" -ne 1 ]; then
 echo "usage: ./backup-all.sh <backup_folder>"
