@@ -3,11 +3,13 @@
 
 # v0.01
 
-check_argument() {
+check_arguments() {
 if [ "$#" -ne 1 ]; then
 echo "usage: ./backup-all.sh <backup_folder>"
 exit 1
 fi
+
+}
 
 backup_command() {
 if [ ! -d "$1" ]; then
@@ -24,6 +26,13 @@ cp "$file" "$1"
 count=$((count + 1))
 fi
 done
+
+echo
+
+if [ "$count" -eq 0 ]; then
+    echo "No .txt files found to back up."
+    exit 0
+fi
 
 echo
 echo "Total Files backed up: $count"
